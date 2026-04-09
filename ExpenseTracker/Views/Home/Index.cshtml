@@ -1,0 +1,42 @@
+﻿@model List<ExpenseTracker.Models.Expense>
+
+<h2>Expense List</h2>
+
+<a href="/Expense/Create">➕ Add Expense</a> |
+<a href="/Expense/Index?filter=today">Today</a> |
+<a href="/Expense/Index?filter=month">This Month</a>
+
+<h3>Total: ₹ @ViewBag.Total</h3>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Action</th>
+    </tr>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>₹ @item.Amount</td>
+                <td>@item.Date.ToString("dd-MM-yyyy")</td>
+                <td>@item.Category?.Name</td>
+                <td>
+                    <a href="/Expense/Edit/@item.Id">Edit</a> |
+                    <a href="/Expense/Delete/@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr>
+            <td colspan="5">No expenses found</td>
+        </tr>
+    }
+</table>

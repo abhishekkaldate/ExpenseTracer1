@@ -1,0 +1,29 @@
+﻿@model ExpenseTracker1.Models.Expense
+
+<h2>Edit Expense</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <input asp-for="Title" />
+    <br />
+
+    <input asp-for="Amount" />
+    <br />
+
+    <input asp-for="Date" type="date" />
+    <br />
+
+    <select asp-for="CategoryId">
+        @foreach (var c in ViewBag.Categories)
+        {
+            <option value="@c.Id">@c.Name</option>
+        }
+    </select>
+
+    <br />
+
+    <button type="submit">Update</button>
+
+</form>

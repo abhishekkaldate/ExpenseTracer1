@@ -1,0 +1,28 @@
+﻿<h1>index 1 page component</h1>
+
+<p>lets learn about view component</p>
+
+Name: @Html.TextBox("name") <br/>
+Password: @Html.Password("pass") <br/>
+Indian : @Html.RadioButton("btn", false)
+
+@{
+    int a = 10, b = 10;
+    int c = a + b;
+    <p>Addition: @c</p>
+
+    List<string> name = new List<string>() { "abhi", "anil", "sunil" };
+
+    <ul>
+    @foreach(var names in name)
+    {
+        <li>
+        @names
+        </li>
+    }
+    </ul>
+}
+
+@* <a href="home/index">Back to home</a> *@
+
+@Html.ActionLink("category", "Index", "Home")
